@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#365846">
+  <title>Public Coffee · Команда</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{font-family:Arial,sans-serif;color:#252722;background:#f7f7f3;--green:#365846;--line:#e4e6df;--muted:#777a71}*{box-sizing:border-box}body{margin:0}.wrap{max-width:760px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom))}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{font-size:13px;font-weight:800;letter-spacing:1.2px;color:var(--green)}.badge{font-size:11px;color:var(--muted)}.hero{background:#edf1e8;border-radius:14px;padding:24px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.1px;color:#66715f}.hero h1{font-size:27px;margin:12px 0 8px;letter-spacing:-.7px}.hero p{font-size:14px;color:#656a60;line-height:1.6;margin:0}.welcome{margin-top:16px;padding:14px 15px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:13px;line-height:1.5}.sections{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.card{padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;text-align:left;color:inherit}.card:active{transform:scale(.985)}.symbol{font-size:20px;color:var(--green);margin-bottom:13px}.card b{display:block;font-size:14px;margin:0 0 6px}.card span{font-size:12px;color:var(--muted)}.detail{display:none;margin-top:17px;padding:18px;border:1px solid var(--line);background:white;border-radius:10px}.detail h2{font-size:17px;margin:0 0 9px}.detail p{font-size:13px;line-height:1.6;color:#656a60}.detail button{border:0;background:var(--green);color:white;padding:10px 13px;border-radius:6px;font-size:12px}.foot{margin-top:20px;text-align:center;color:#989b91;font-size:10px;letter-spacing:.9px}.note{font-size:11px!important;color:#898b83!important}@media(max-width:480px){.hero{padding:21px}.hero h1{font-size:23px}.sections{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><div class="brand">PUBLIC COFFEE</div><div class="badge" id="platform">Открыто в Telegram</div></header>
+    <section class="hero"><div class="eyebrow">ПРОСТРАНСТВО КОМАНДЫ</div><h1>Хороший кофе начинается с команды.</h1><p>Рабочие материалы и обучение Public Coffee — в одном месте.</p></section>
+    <div class="welcome" id="welcome">Привет! Открой раздел, который нужен перед сменой.</div>
+    <section class="sections">
+      <button class="card" data-section="documents"><div class="symbol">▤</div><b>Документы</b><span>Регламенты и стандарты команды</span></button>
+      <button class="card" data-section="academy"><div class="symbol">✳</div><b>Академия</b><span>Обучение и развитие навыков</span></button>
+      <button class="card" data-section="knowledge"><div class="symbol">⌕</div><b>База знаний</b><span>Кофе, рецепты и практика</span></button>
+      <button class="card" data-section="media"><div class="symbol">▷</div><b>Медиатека</b><span>Короткие видеоуроки</span></button>
+    </section>
+    <section class="detail" id="detail" aria-live="polite"></section>
+    <footer class="foot">PUBLIC COFFEE ECOSYSTEM · MVP</footer>
+  </main>
+  <script>
+    const app = window.Telegram?.WebApp;
+    if (app) {
+      app.ready(); app.expand();
+      document.getElementById("platform").textContent = `Telegram · ${app.platform || "Mini App"}`;
+      const user = app.initDataUnsafe?.user;
+      if (user?.first_name) document.getElementById("welcome").textContent = `Привет, ${user.first_name}! Открой раздел, который нужен перед сменой.`;
+    }
+    const copy = {
+      documents: ["Документы", "Здесь будут действующие регламенты и стандарты Public Coffee.", "Документы появятся после подключения общей библиотеки."],
+      academy: ["Академия", "Короткие уроки, курсы и проверка знаний.", "Учебные материалы добавим в следующем обновлении."],
+      knowledge: ["База знаний", "Кофе, рецепты, вода, экстракция и сенсорика.", "Материалы появятся после подключения базы знаний."],
+      media: ["Медиатека", "Видео по напиткам, оборудованию и работе смены.", "Видеоуроки добавим в следующем обновлении."]
+    };
+    const detail = document.getElementById("detail");
+    document.querySelectorAll("[data-section]").forEach(button => button.addEventListener("click", () => {
+      const [title, description, note] = copy[button.dataset.section];
+      detail.innerHTML = `<h2>${title}</h2><p>${description}</p><p class="note">${note}</p><button type="button" id="close">Закрыть</button>`;
+      detail.style.display = "block";
+      document.getElementById("close").addEventListener("click", () => { detail.style.display = "none"; });
+      detail.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }));
+  </script>
+</body>
+</html>
